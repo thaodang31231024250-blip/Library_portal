@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_book_list" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="author"/>
+                <field name="quantity"/>
+                <field name="state" widget="badge" decoration-success="state == 'available'" decoration-danger="state == 'out_of_stock'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Quản lý sách</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_library_root" name="Thư viện" sequence="10"/>
+    <menuitem id="menu_library_book" name="Danh mục sách" parent="menu_library_root" action="action_library_book"/>
+</odoo>

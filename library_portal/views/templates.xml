@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="book_list_template" name="Danh sách sách">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <h3>Thư viện sách</h3>
+                <div class="row">
+                    <t t-foreach="books" t-as="book">
+                        <div class="col-md-3 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title"><t t-esc="book.name"/></h5>
+                                    <p class="card-text text-muted">Tác giả: <t t-esc="book.author"/></p>
+                                    <a t-attf-href="/library/book/#{book.id}" class="btn btn-primary btn-sm">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="book_detail_template" name="Chi tiết sách">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2><t t-esc="book.name"/></h2>
+                        <p><strong>Tác giả:</strong> <t t-esc="book.author"/></p>
+                        <p><strong>ISBN:</strong> <t t-esc="book.isbn"/></p>
+                        <p><strong>Mô tả:</strong> <t t-esc="book.description"/></p>
+                        <hr/>
+                        <a t-attf-href="/library/borrow/#{book.id}" class="btn btn-success btn-lg">Đăng ký mượn sách</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="borrow_form_template" name="Form mượn sách">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <h3>Đăng ký mượn: <t t-esc="book.name"/></h3>
+                        <form action="/library/borrow/submit" method="post" class="mt-4">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="book_id" t-att-value="book.id"/>
+                            
+                            <div class="form-group mb-3">
+                                <label>Họ tên</label>
+                                <input type="text" name="name" t-att-value="values.get('name')" class="form-control" required="1"/>
+                                <small class="text-danger" t-if="errors.get('name')"><t t-esc="errors['name']"/></small>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label>Email</label>
+                                <input type="email" name="email" t-att-value="values.get('email')" class="form-control" required="1"/>
+                                <small class="text-danger" t-if="errors.get('email')"><t t-esc="errors['email']"/></small>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label>Số điện thoại</label>
+                                <input type="text" name="phone" t-att-value="values.get('phone')" class="form-control"/>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Xác nhận mượn</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
